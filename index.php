@@ -19,10 +19,10 @@ require_once 'php/config.php';
 </head>
 <body>
 
-<!-- ===================================================== -->
-<!-- BARRE DE NAVIGATION -->
-<!-- ===================================================== -->
-<nav class="nav">
+<header>
+ <!-- BARRE DE NAVIGATION -->
+
+ <nav class="nav">
     <div class="name">
         <a href="index.php"><h2 class="logo"><span class="color">N</span>e<span class="color">X</span>a</h2></a>
     </div>
@@ -43,7 +43,7 @@ require_once 'php/config.php';
         <li><a href="#contact" class="link">Contact</a></li>
     </ul>
   </nav>
- </header>
+</header>
 
 <main>
 <!-- SECTIONS -->

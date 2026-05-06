@@ -6,7 +6,7 @@ session_start();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NeXa — Inscription</title>
+    <title>NeXa</title>
     <link rel="stylesheet" href="css/inscr.css">
     <style>
         .error-message {
@@ -39,7 +39,7 @@ session_start();
         </div>
         <div class="steps">
             <span class="step">Home</span>
-            <span class="arrow">›</span>
+            <span class="arrow"></span>
             <span class="step on">Inscription</span>
         </div>
     </nav>
@@ -50,10 +50,10 @@ session_start();
                 <h1 class="side-title">Rejoignez <span style="color:#f97316;">NeXa</span></h1>
                 <p class="side-desc">Créez votre compte et accédez à nos formations certifiantes.</p>
                 <ul class="perks">
-                    <li><span class="perk-ico">✓</span> Accès à toutes les formations</li>
-                    <li><span class="perk-ico">✓</span> Certificats internationaux</li>
-                    <li><span class="perk-ico">✓</span> Support 24h/24</li>
-                    <li><span class="perk-ico">✓</span> Communauté d'apprenants</li>
+                    <li><span class="perk-ico"></span> Accès à toutes les formations</li>
+                    <li><span class="perk-ico"></span> Certificats internationaux</li>
+                    <li><span class="perk-ico"></span> Support 24h/24</li>
+                    <li><span class="perk-ico"></span> Communauté d'apprenants</li>
                 </ul>
                 <div class="side-stats">
                     <div class="sstat"><span class="sn">2 400+</span><span class="sl">Étudiants</span></div>

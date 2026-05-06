@@ -1,7 +1,4 @@
-/* =====================================================
-   style_commun.css - NeXa
-   Styles utilisés sur toutes les pages du site
-   ===================================================== */
+
 
 /* Réinitialisation des marges et paddings par défaut */
 * {
@@ -29,9 +26,9 @@ body {
     min-height: 100vh;
 }
 
-/* =====================================================
-   BARRE DE NAVIGATION (commune à toutes les pages)
-   ===================================================== */
+/* 
+   navbar
+*/
 .nav {
     position: fixed;        /* Fixe en haut de la page */
     top: 0;
@@ -146,7 +143,7 @@ body {
 }
 
 /* =====================================================
-   SECTION HEADER (titre de section)
+   SECTION HEADER 
    ===================================================== */
 .section-header {
     text-align: center;
