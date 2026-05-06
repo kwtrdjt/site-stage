@@ -13,15 +13,12 @@ require_once 'php/config.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NeXa — Formation Professionnelle</title>
+    <title>NeXa</title>
     <link rel="stylesheet" href="css/style_commun.css">
     <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
-
-<!-- ===================================================== -->
-<!-- BARRE DE NAVIGATION -->
-<!-- ===================================================== -->
+    <header>
 <nav class="nav">
     <div class="name">
         <a href="index.php"><h2 class="logo"><span class="color">N</span>e<span class="color">X</span>a</h2></a>
@@ -30,7 +27,7 @@ require_once 'php/config.php';
     <!-- Affichage user connecté -->
     <div class="user-info">
         <?php if(isset($_SESSION['utilisateur_id'])): ?>
-            <span>👋 Bonjour <?php echo htmlspecialchars($_SESSION['utilisateur_prenom']); ?></span>
+            <span> Bonjour <?php echo htmlspecialchars($_SESSION['utilisateur_prenom']); ?></span>
             <a href="php/logout.php">Déconnexion</a>
         <?php endif; ?>
     </div>
