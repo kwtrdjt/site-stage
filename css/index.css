@@ -1,10 +1,6 @@
-/* =====================================================
-   index.css - NeXa Page d'accueil
-   Styles spécifiques à la page d'accueil
-   ===================================================== */
 
 /* =====================================================
-   SECTION HOME (Bannière principale)
+   HOME 
    ===================================================== */
 .home {
     position: relative;
@@ -16,26 +12,6 @@
     overflow: hidden;
 }
 
-/* Image de fond */
-.home-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-}
-
-.home-bg-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-/* Overlay sombre sur l'image */
-.home-bg-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(110deg, rgba(5, 5, 20, 0.92) 0%, rgba(10, 5, 30, 0.75) 55%, rgba(20, 10, 10, 0.70) 100%);
-}
 
 /* Contenu de la section home */
 .home-inner {
@@ -93,9 +69,7 @@
     transform: translateY(-2px);
 }
 
-/* =====================================================
-   PANNEAU DE CONNEXION
-   ===================================================== */
+/* CONNEXION*/
 .home-right {
     flex-shrink: 0;
     min-width: 300px;
@@ -316,200 +290,197 @@
     color: rgba(255, 255, 255, 0.45);
 }
 
-/* =====================================================
-   AVIS (OPINIONS)
-   ===================================================== */
+/* ============================================================
+   OPINIONS
+   ==============================================================*/
+  
 .opinions {
-    background: #0d0d18;
-    padding: 90px 0;
+  background: #0d0d18;
+    padding: 80px 15px;
 }
 
-.opinions-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
+.opinions-corirented {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
 }
 
 .opinions-card {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    padding: 28px 24px;
-    width: 340px;
-    transition: border-color 0.25s;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 28px 24px;
+  width: 340px;
+  transition: border-color 0.25s;
+  display: flex;
+  gap: 30px;
 }
 
-.opinions-card:hover {
-    border-color: #f97316;
-}
+.opinions-card:hover { border-color: #f97316; }
 
 .opinions-text {
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.65);
-    line-height: 1.7;
-    font-style: italic;
-    margin-bottom: 18px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 18px;
 }
 
 .opinions-author {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 14px;
 }
 
 .author-profile {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: #f97316;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f97316;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .author-name {
-    font-size: 13px;
-    font-weight: 700;
-    color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
 }
 
 .author-course {
-    font-size: 11px;
-    color: #f97316;
-    margin-top: 2px;
+  font-size: 11px;
+  color: #f97316;
+  margin-top: 2px;
 }
 
-/* =====================================================
+/* ============================================================
    CONTACT
-   ===================================================== */
+   ============================================================ */
 .contact {
-    background: #0a0a0f;
-    padding: 90px 0;
+  background: #0a0a0f;
+    padding: 80px 15px;
 }
 
-.contact-grid {
-    display: flex;
-    justify-content: center;
+.contact-corirented {
+  display: flex;
+  justify-content: center;
 }
 
 .contact-info {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    max-width: 700px;
-    width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 700px;
+  width: 100%;
 }
 
 .contact-item {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
-    padding: 20px 22px;
-    transition: border-color 0.25s;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 20px 22px;
+  transition: border-color 0.25s;
 }
-
-.contact-item:hover {
-    border-color: #f97316;
-}
+.contact-item:hover { border-color: #f97316; }
 
 .contact-app {
-    font-size: 12px;
-    color: #f97316;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    margin-bottom: 6px;
+  font-size: 12px;
+  color: #f97316;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
 }
 
 .contact-value {
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.75);
-    font-weight: 500;
+  font-size: 13px;
+  color: rgba(255,255,255,0.75);
+  font-weight: 500;
 }
 
-/* =====================================================
+/* ============================================================
    FOOTER
-   ===================================================== */
+   ============================================================ */
 .footer {
-    background: #050508;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    padding: 60px 0 30px;
+  background: #050508;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 40px 20px;
+  margin: 0px;
 }
 
-.footer-grid {
-    display: flex;
-    gap: 40px;
-    margin-bottom: 40px;
-    flex-wrap: wrap;
+.footer-corirented {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+   justify-content: center;
 }
 
 .footer-nexa {
-    flex: 1.5;
-    min-width: 200px;
+  flex: 1.5;
+  min-width: 200px;
 }
 
-.footer-nexa .logo {
-    font-size: 22px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    color: #fff;
-    display: block;
-    margin-bottom: 14px;
+.footer-nexa .logo{
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #fff;
+  display: block;
+  margin-bottom: 14px;
 }
 
 .footer-desc {
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.4);
-    line-height: 1.7;
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.7;
 }
 
 .footer-col {
-    flex: 1;
-    min-width: 130px;
+  flex: 1;
+  min-width: 130px;
 }
 
 .footer-col-title {
-    font-size: 13px;
-    font-weight: 700;
-    color: #fff;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
 }
 
-.footer-links {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+.footer-liste{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.footer-links a {
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.4);
-    transition: color 0.2s;
+.footer-liste a {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  transition: color 0.2s;
 }
-
-.footer-links a:hover {
-    color: #f97316;
-}
+.footer-liste a:hover { color: #f97316; }
 
 .footer-bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    padding-top: 24px;
-    text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 24px;
+  text-align: center;
 }
 
 .footer-copy {
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.3);
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
 }
-
 /* Message utilisateur connecté */
 .user-info {
     display: flex;
