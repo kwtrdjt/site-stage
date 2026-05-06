@@ -1,0 +1,509 @@
+/* =====================================================
+   confirm.css - NeXa Page de confirmation d'inscription
+   Styles pour la page de confirmation et le formulaire
+   ===================================================== */
+
+/* =====================================================
+   MAIN LAYOUT
+   ===================================================== */
+.main {
+    min-height: 100vh;
+    padding: 90px 40px 60px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+/* Conteneur à deux colonnes */
+.confirm-wrapper {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 30px;
+    max-width: 1100px;
+    width: 100%;
+    align-items: start;
+}
+
+/* =====================================================
+   CARTE RÉCAPITULATIVE (COLONNE GAUCHE)
+   ===================================================== */
+.summary-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(249, 115, 22, 0.25);
+    border-radius: 18px;
+    padding: 30px 26px;
+    position: sticky;
+    top: 80px;
+}
+
+/* En-tête de la carte */
+.summary-header {
+    margin-bottom: 22px;
+}
+
+.summary-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+}
+
+/* Bloc de la formation sélectionnée */
+.summary-formation {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 22px;
+}
+
+/* Image de la formation */
+.summary-img {
+    height: 160px;
+    overflow: hidden;
+}
+
+.summary-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Informations de la formation */
+.summary-info {
+    padding: 16px;
+}
+
+.summary-cat {
+    font-size: 11px;
+    color: #f97316;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+}
+
+.summary-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+    line-height: 1.35;
+}
+
+/* Ligne méta (mode + prix) */
+.summary-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.summary-mode {
+    background: rgba(14, 165, 233, 0.15);
+    color: #38bdf8;
+    border: 1px solid rgba(14, 165, 233, 0.3);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.summary-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: #f97316;
+}
+
+/* Détails supplémentaires */
+.summary-details {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 18px;
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.detail-label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.detail-val {
+    font-size: 13px;
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Statut des places (gestion de stock) */
+.detail-val.places-dispo {
+    color: #22c55e;
+}
+
+.detail-val.places-dernieres {
+    color: #f97316;
+}
+
+.detail-val.places-complet {
+    color: #ef4444;
+}
+
+/* Bouton pour changer de formation */
+.btn-change {
+    display: block;
+    text-align: center;
+    padding: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+    transition: all 0.2s;
+}
+
+.btn-change:hover {
+    border-color: #f97316;
+    color: #f97316;
+}
+
+/* =====================================================
+   CARTE FORMULAIRE (COLONNE DROITE)
+   ===================================================== */
+.form-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 36px 32px;
+}
+
+/* En-tête du formulaire */
+.form-header {
+    margin-bottom: 28px;
+}
+
+.form-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.form-sub {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.45);
+    line-height: 1.6;
+}
+
+/* =====================================================
+   CHAMPS DU FORMULAIRE
+   ===================================================== */
+.form-row {
+    margin-bottom: 18px;
+}
+
+.form-row.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-label {
+    display: block;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+}
+
+/* Inputs */
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9px;
+    padding: 12px 16px;
+    color: #fff;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+/* Focus */
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    border-color: #f97316;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+}
+
+/* Select personnalisé */
+.form-select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(255,255,255,0.4)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+}
+
+.form-select option {
+    background: #1a1a2e;
+    color: #fff;
+}
+
+/* Textarea */
+.form-textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* =====================================================
+   MESSAGES D'ERREUR ET SUCCÈS
+   ===================================================== */
+.error-box {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #f87171;
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 13px;
+    margin-bottom: 16px;
+    display: none;
+}
+
+.error-box.show {
+    display: block;
+}
+
+.error-box p {
+    margin: 5px 0;
+}
+
+.success-box {
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.success-box h3 {
+    color: #4ade80;
+    margin-bottom: 10px;
+}
+
+.success-box p {
+    color: rgba(255, 255, 255, 0.8);
+    margin: 8px 0;
+}
+
+/* =====================================================
+   CHECKBOX
+   ===================================================== */
+.form-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.check-input {
+    width: 16px;
+    height: 16px;
+    accent-color: #f97316;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.check-label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.45);
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+/* =====================================================
+   BOUTON DE SOUMISSION
+   ===================================================== */
+.btn-submit {
+    width: 100%;
+    background: #f97316;
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 20px rgba(249, 115, 22, 0.35);
+}
+
+.btn-submit:hover {
+    background: #ea6c0a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(249, 115, 22, 0.5);
+}
+
+.btn-submit:disabled {
+    background: #6b7280;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Bouton retour accueil */
+.btn-home {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 13px 30px;
+    background: #f97316;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background 0.2s;
+    text-align: center;
+}
+
+.btn-home:hover {
+    background: #ea6c0a;
+}
+
+/* =====================================================
+   INDICATEUR DE PLACES DANS LE FORMULAIRE
+   ===================================================== */
+.stock-indicator {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.stock-label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.stock-value {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.stock-value.disponible {
+    color: #22c55e;
+}
+
+.stock-value.dernieres {
+    color: #f97316;
+    animation: pulse 1s infinite;
+}
+
+.stock-value.complet {
+    color: #ef4444;
+}
+
+/* Animation pour "dernières places" */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+/* Barre de progression des places */
+.stock-bar {
+    margin-top: 8px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.stock-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+.stock-bar-fill.disponible {
+    background: #22c55e;
+}
+
+.stock-bar-fill.dernieres {
+    background: #f97316;
+}
+
+.stock-bar-fill.complet {
+    background: #ef4444;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 900px) {
+    .confirm-wrapper {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .summary-card {
+        position: relative;
+        top: 0;
+    }
+    
+    .main {
+        padding: 80px 20px 40px;
+    }
+    
+    .form-card {
+        padding: 24px 20px;
+    }
+    
+    .form-title {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .form-row.two-col {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    
+    .summary-meta-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .btn-submit {
+        padding: 14px;
+        font-size: 14px;
+    }
+}

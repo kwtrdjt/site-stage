@@ -1,0 +1,528 @@
+/* =====================================================
+   index.css - NeXa Page d'accueil
+   Styles spécifiques à la page d'accueil
+   ===================================================== */
+
+/* =====================================================
+   SECTION HOME (Bannière principale)
+   ===================================================== */
+.home {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Image de fond */
+.home-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.home-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Overlay sombre sur l'image */
+.home-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, rgba(5, 5, 20, 0.92) 0%, rgba(10, 5, 30, 0.75) 55%, rgba(20, 10, 10, 0.70) 100%);
+}
+
+/* Contenu de la section home */
+.home-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 0 40px;
+    gap: 40px;
+}
+
+/* Partie gauche - texte */
+.home-left {
+    flex: 1;
+    min-width: 280px;
+}
+
+.home-title {
+    font-size: 54px;
+    font-weight: 900;
+    line-height: 1.15;
+    color: #ffffff;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+.home-desc {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.7;
+    margin-bottom: 34px;
+    max-width: 480px;
+}
+
+/* Bouton d'action */
+.home-btn {
+    display: inline-block;
+    background: #f97316;
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background 0.2s, transform 0.15s;
+    border: 2px solid #f97316;
+}
+
+.home-btn:hover {
+    background: #ea6c0a;
+    transform: translateY(-2px);
+}
+
+/* =====================================================
+   PANNEAU DE CONNEXION
+   ===================================================== */
+.home-right {
+    flex-shrink: 0;
+    min-width: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.login-panel {
+    background: rgba(10, 10, 25, 0.88);
+    border: 1px solid rgba(249, 115, 22, 0.25);
+    border-radius: 12px;
+    padding: 36px 30px;
+    width: 300px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.login-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #f97316;
+    text-align: center;
+    margin-bottom: 22px;
+    border-bottom: 1px solid rgba(249, 115, 22, 0.3);
+    padding-bottom: 14px;
+}
+
+.login-input {
+    display: block;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    padding: 11px 14px;
+    color: #fff;
+    font-size: 13px;
+    margin-bottom: 14px;
+    outline: none;
+}
+
+.login-input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.login-input:focus {
+    border-color: #f97316;
+}
+
+.login-btn {
+    width: 100%;
+    background: #f97316;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-bottom: 14px;
+    transition: background 0.2s;
+}
+
+.login-btn:hover {
+    background: #ea6c0a;
+}
+
+.login-signup {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    text-align: center;
+}
+
+.login-link {
+    color: #f97316;
+    font-weight: 600;
+}
+
+.login-link:hover {
+    text-decoration: underline;
+}
+
+/* =====================================================
+   STATISTIQUES
+   ===================================================== */
+.home-stats {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 60px;
+    flex-wrap: wrap;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 0 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    justify-content: center;
+}
+
+.stat-num {
+    font-size: 28px;
+    font-weight: 900;
+    color: #f97316;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+/* =====================================================
+   CATÉGORIES
+   ===================================================== */
+.categories {
+    background: #0d0d18;
+    padding: 90px 0;
+}
+
+.categories-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}
+
+.cat-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 24px 18px;
+    width: 155px;
+    text-align: center;
+    transition: all 0.25s;
+}
+
+.cat-card:hover {
+    border-color: #f97316;
+    background: rgba(249, 115, 22, 0.08);
+    transform: translateY(-4px);
+}
+
+.cat-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.cat-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 6px;
+}
+
+.cat-count {
+    font-size: 11px;
+    color: #f97316;
+    font-weight: 600;
+}
+
+/* =====================================================
+   ENSEIGNANTS
+   ===================================================== */
+.teachers {
+    background: #0a0a0f;
+    padding: 90px 0;
+}
+
+.teachers-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.teacher-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 30px 24px;
+    width: 220px;
+    text-align: center;
+    transition: all 0.25s;
+}
+
+.teacher-card:hover {
+    border-color: #f97316;
+    transform: translateY(-4px);
+}
+
+.teacher-photo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #f97316;
+    margin-bottom: 14px;
+}
+
+.teacher-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+}
+
+.teacher-specialty {
+    font-size: 12px;
+    color: #f97316;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.teacher-exp {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+/* =====================================================
+   AVIS (OPINIONS)
+   ===================================================== */
+.opinions {
+    background: #0d0d18;
+    padding: 90px 0;
+}
+
+.opinions-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.opinions-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 28px 24px;
+    width: 340px;
+    transition: border-color 0.25s;
+}
+
+.opinions-card:hover {
+    border-color: #f97316;
+}
+
+.opinions-text {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 18px;
+}
+
+.opinions-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 14px;
+}
+
+.author-profile {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f97316;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.author-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.author-course {
+    font-size: 11px;
+    color: #f97316;
+    margin-top: 2px;
+}
+
+/* =====================================================
+   CONTACT
+   ===================================================== */
+.contact {
+    background: #0a0a0f;
+    padding: 90px 0;
+}
+
+.contact-grid {
+    display: flex;
+    justify-content: center;
+}
+
+.contact-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 700px;
+    width: 100%;
+}
+
+.contact-item {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 20px 22px;
+    transition: border-color 0.25s;
+}
+
+.contact-item:hover {
+    border-color: #f97316;
+}
+
+.contact-app {
+    font-size: 12px;
+    color: #f97316;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+}
+
+.contact-value {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+    font-weight: 500;
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+.footer {
+    background: #050508;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 60px 0 30px;
+}
+
+.footer-grid {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.footer-nexa {
+    flex: 1.5;
+    min-width: 200px;
+}
+
+.footer-nexa .logo {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #fff;
+    display: block;
+    margin-bottom: 14px;
+}
+
+.footer-desc {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.4);
+    line-height: 1.7;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 130px;
+}
+
+.footer-col-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-links a {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.4);
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: #f97316;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 24px;
+    text-align: center;
+}
+
+.footer-copy {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Message utilisateur connecté */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    font-size: 14px;
+}
+
+.user-info a {
+    color: #f97316;
+}
+
+.user-info a:hover {
+    text-decoration: underline;
+}

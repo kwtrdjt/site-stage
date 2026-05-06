@@ -1,0 +1,60 @@
+/* =====================================================
+   choix.css - NeXa Page de sélection des formations
+   ===================================================== */
+
+/* HEADER de la page */
+.header {
+    position: relative;
+    padding: 100px 0 60px;
+    text-align: center;
+    background: linear-gradient(135deg, #0a0a0f 0%, #0d0d18 100%);
+}
+
+.header-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.title {
+    font-size: 48px;
+    font-weight: 900;
+    margin-bottom: 16px;
+}
+
+.text {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.6;
+}
+
+/* =====================================================
+   GRILLE DES FORMATIONS
+   ===================================================== */
+.formations-section {
+    padding: 60px 0 100px;
+}
+
+.formations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Carte de formation */
+.formation-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.formation-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(249,)}
