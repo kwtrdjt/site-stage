@@ -152,25 +152,25 @@ require_once 'php/config.php';
         </div>
         <div class="teachers-grid">
             <div class="teacher-card">
-                <img class="teacher-photo" src="c:\Users\One Tech Dz\OneDrive\Dokumenter\amine.png" alt="Amine">
+                <img class="teacher-photo" src="images/amine.png" alt="Amine">
                 <div class="teacher-name">Amine Bensalem</div>
                 <div class="teacher-specialty">AI & Machine Learning</div>
                 <div class="teacher-exp">8 ans · Ex-Google</div>
             </div>
             <div class="teacher-card">
-                <img class="teacher-photo" src="c:\Users\One Tech Dz\OneDrive\Dokumenter\sara.png" alt="Sara">
+                <img class="teacher-photo" src="images/sara.jpg" alt="Sara">
                 <div class="teacher-name">Sara Khattabi</div>
                 <div class="teacher-specialty">Full Stack Dev</div>
                 <div class="teacher-exp">6 ans · Freelance</div>
             </div>
             <div class="teacher-card">
-                <img class="teacher-photo" src="c:\Users\One Tech Dz\OneDrive\Dokumenter\karim.png" alt="Karim">
+                <img class="teacher-photo" src="images/karim.png" alt="Karim">
                 <div class="teacher-name">Karim Messaoudi</div>
                 <div class="teacher-specialty">Cybersécurité</div>
                 <div class="teacher-exp">10 ans · CEH</div>
             </div>
             <div class="teacher-card">
-                <img class="teacher-photo" src="c:\Users\One Tech Dz\OneDrive\Dokumenter\nadia.png" alt="Nadia">
+                <img class="teacher-photo" src="images/nadia.jpg" alt="Nadia">
                 <div class="teacher-name">Nadia Aouali</div>
                 <div class="teacher-specialty">UI/UX Design</div>
                 <div class="teacher-exp">5 ans · Ex-Uber</div>
