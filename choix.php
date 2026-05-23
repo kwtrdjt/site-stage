@@ -42,10 +42,7 @@ $formations = getAllFormationsAvecStock($conn);
         <span class="step">2-Confirmer</span>
     </div>
 </nav>
-
-
 <!-- HEADER DE LA PAGE -->
-
 <div class="header">
     <div class="header-inner">
         <span class="tric">Étape 1 / 2</span>
