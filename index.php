@@ -1,10 +1,4 @@
-<?php
-/**
- * Fichier: index.php
- * Rôle: Page d'accueil de NeXa
- *       Affiche le contenu principal et le formulaire de connexion
- */
-
+<?php 
 // Démarrer la session et charger la configuration
 require_once 'php/config.php';
 ?>
@@ -20,7 +14,7 @@ require_once 'php/config.php';
 <body>
 
 <header>
- <!-- BARRE DE NAVIGATION -->
+ <!-- navbar -->
 
  <nav class="nav">
     <div class="name">
@@ -124,7 +118,6 @@ require_once 'php/config.php';
  <section class="categories" id="categories">
     <div class="container">
         <div class="section-header">
-            <span class="tric">Domaines</span>
             <h2 class="section-title">Explorez nos <span class="color">catégories</span></h2>
             <p class="section-text">Choisissez votre domaine et démarrez votre parcours vers l'excellence.</p>
         </div>
@@ -146,7 +139,6 @@ require_once 'php/config.php';
  <section class="teachers" id="teachers">
     <div class="container">
         <div class="section-header">
-            <span class="tric">Équipe</span>
             <h2 class="section-title">Nos <span class="color">experts</span></h2>
             <p class="section-text">Des professionnels passionnés qui partagent leur expertise.</p>
         </div>
@@ -183,7 +175,6 @@ require_once 'php/config.php';
   <section class="opinions" id="opinions">
     <div class="con">
       <div class="section-header">
-        <span class="tric">Avis</span>
         <h2 class="section-title">Ce que disent nos <span class="color">étudiants</span></h2>
         <p class="section-text">Plus de 2 400 étudiants ont transformé leur carrière avec NeXa.</p>
       </div>
@@ -211,9 +202,9 @@ require_once 'php/config.php';
         <div class="opinions-card">
           <p class="opinions-text">"J'ai obtenu mon certificat CEH grâce au cours de cybersécurité. Les formateurs sont de vrais experts. Je recommande à 100%."</p>
           <div class="opinions-author">
-            <div class="author-profile">RD</div>
+            <div class="author-profile">AD</div>
             <div class="author-info">
-              <div class="author-name">Riad Djebbari</div>
+              <div class="author-name">Amira Djebbari</div>
               <div class="author-course">Cybersécurité</div>
             </div>
           </div>
@@ -226,7 +217,6 @@ require_once 'php/config.php';
   <section class="contact" id="contact">
     <div class="con">
       <div class="section-header">
-        <span class="tric">Contact</span>
         <h2 class="section-title">Contactez-<span class="color">nous</span></h2>
         <p class="section-text">Une question ? Notre équipe vous répond dans les 24h.</p>
       </div>
@@ -253,49 +243,38 @@ require_once 'php/config.php';
     </div>
   </section>
 </main>
-  <!-- ======== FOOTER ======== -->
+  <!-- ======== footer ======== -->
 <footer class="footer">
     <div class="con">
       <div class="footer-corirented">
         <div class="footer-nexa">
           <h2 class="logo"><span class="color">N</span>e<span class="grad">X</span>a</h2>
-          <p class="footer-desc">Plateforme de formation professionnelle certifiante. Online et présentiel. Boostez votre carrière tech.</p>
+          <p class="footer-desc">Plateforme de formation professionnelle certifiante.<br>
+             Online et présentiel. Boostez votre carrière tech.</p>
         </div>
         <div class="footer-col">
           <h5 class="footer-col-title">Formations</h5>
           <div class="footer-liste">
-            <a href="#">Intelligence Artificielle</a>
-            <a href="#">Web Development</a>
-            <a href="#">Data Science</a>
-            <a href="#">Cybersécurité</a>
-            <a href="#">Mobile Dev</a>
+            <a href="#categories">Intelligence Artificielle</a>
+            <a href="#categories">Web Development</a>
+            <a href="#categories">Data Science</a>
+            <a href="#categories">Cybersécurité</a>
+            <a href="#categories">Mobile Dev</a>
           </div>
         </div>
         <div class="footer-col">
           <h5 class="footer-col-title">NeXa</h5>
           <div class="footer-liste">
-            <a href="#">À propos</a>
-            <a href="#">Nos enseignants</a>
-            <a href="#">Témoignages</a>
-            <a href="#">Blog</a>
-            <a href="#">Carrières</a>
+            <a href="#footer">À propos</a>
+            <a href="#teachers">Nos enseignants</a>
+            <a href="#opinions">Avis étudiants</a>
           </div>
         </div>
-        <div class="footer-col">
-          <h5 class="footer-col-title">Support</h5>
-          <div class="footer-liste">
-            <a href="#">FAQ</a>
-            <a href="#">Contact</a>
-            <a href="#">WhatsApp</a>
-            <a href="#">Confidentialité</a>
-          </div>
-        </div>
-      </div>
+      </div> 
       <div class="footer-bottom">
-        <p class="footer-copy">© 2026 NeXa. Tous droits réservés DZ</p>
+        <p class="footer-copy"> 2026 NeXa. Tous droits réservés DZ</p>
       </div>
     </div>
 </footer>
-
 </body>
 </html>
