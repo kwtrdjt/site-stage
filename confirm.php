@@ -1,6 +1,5 @@
 <?php
 /**
- * Fichier: confirm.php
  * Page de confirmation d'inscription
  */
 
