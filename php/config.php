@@ -5,9 +5,9 @@
  *       et fonctions utilitaires pour tout le site
  */
 
-// =====================================================
+
 // 1. CONFIGURATION DE LA CONNEXION À LA BASE DE DONNÉES
-// =====================================================
+
 
 $serveur = "localhost";     // Serveur MySQL (local)
 $utilisateur = "root";      // Nom d'utilisateur MySQL (par défaut: root sur XAMPP/WAMP)
@@ -26,18 +26,18 @@ if (!$conn) {
 // Définir l'encodage UTF-8 pour éviter les problèmes d'affichage
 mysqli_set_charset($conn, "utf8");
 
-// =====================================================
+
 // 2. GESTION DES SESSIONS
-// =====================================================
+
 
 // Démarrer la session si elle n'est pas déjà active
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
 
-// =====================================================
+
 // 3. FONCTIONS UTILITAIRES POUR LA GESTION DES STOCKS
-// =====================================================
+
 
 /**
  * Vérifie si un utilisateur est connecté

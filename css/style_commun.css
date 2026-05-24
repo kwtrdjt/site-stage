@@ -33,8 +33,11 @@ body {
     position: fixed;        /* Fixe en haut de la page */
     top: 0;
     left: 0;
-    width: 100%;
-    z-index: 1000;          /* Au-dessus de tout le contenu */
+    width: 100%;  /*px  taille fixe
+                   %  taille flexible */
+
+    z-index: 1000; 
+                     /* Au-dessus de tout le contenu */
     background: rgba(5, 5, 15, 0.92);  /* Fond semi-transparent */
     backdrop-filter: blur(10px);        /* Effet de flou */
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -137,7 +140,7 @@ body {
    ===================================================== */
 .container {
     width: 90%;
-    max-width: 1200px;
+    max-width: 1200px; 
     margin: 0 auto;
     padding: 0 20px;
 }

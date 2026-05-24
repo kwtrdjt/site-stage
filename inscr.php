@@ -23,9 +23,9 @@ session_start();
 </head>
 <body>
 
-<!-- ===================================================== -->
+
 <!-- BARRE DE NAVIGATION -->
-<!-- ===================================================== -->
+
 <nav class="nav">
     <div class="name">
         <a href="index.php"><h2 class="logo"><span class="color">N</span>e<span class="color">X</span>a</h2></a>
@@ -37,9 +37,9 @@ session_start();
     </div>
 </nav>
 
-<!-- ===================================================== -->
+
 <!-- CONTENU PRINCIPAL -->
-<!-- ===================================================== -->
+
 <div class="page">
     
     <!-- PARTIE GAUCHE - BRANDING -->

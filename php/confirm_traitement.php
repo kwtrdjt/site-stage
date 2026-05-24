@@ -7,10 +7,10 @@
 
 // Inclure la configuration
 require_once 'config.php';
+$conn = mysqli_connect("localhost", "root", "", "formation_db"); 
 
-// =====================================================
 // VÉRIFIER SI L'UTILISATEUR EST CONNECTÉ
-// =====================================================
+
 if (!estConnecte()) {
     $_SESSION['erreur_confirm'] = "Veuillez vous connecter avant de confirmer votre inscription";
     header("Location: ../index.php");
@@ -20,14 +20,14 @@ if (!estConnecte()) {
 // Tableau pour stocker les erreurs
 $erreurs = array();
 
-// =====================================================
+
 // VÉRIFIER SI LE FORMULAIRE A ÉTÉ SOUMIS
-// =====================================================
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
-    // =====================================================
+    
     // 1. RÉCUPÉRATION DES DONNÉES
-    // =====================================================
+    
     
     // ID de la formation (champ caché dans le formulaire)
     $formation_id = intval($_POST['formation_id'] ?? 0);
@@ -41,9 +41,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $niveau = $_POST['niveau'] ?? '';
     $message = trim($_POST['message'] ?? '');
     
-    // =====================================================
     // 2. VALIDATION DES DONNÉES
-    // =====================================================
+    
     
     if (empty($prenom)) {
         $erreurs['prenom'] = "Le prénom est obligatoire";
@@ -63,9 +62,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $erreurs['tel'] = "Le téléphone est obligatoire";
     }
     
-    // =====================================================
+    
     // 3. VÉRIFICATION DES PLACES DISPONIBLES (GESTION DE STOCK)
-    // =====================================================
+    
     
     // Vérifier s'il reste des places pour cette formation
     if (!verifierPlacesDisponibles($conn, $formation_id)) {
@@ -83,9 +82,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $erreurs['general'] = "Vous êtes déjà inscrit à cette formation";
     }
     
-    // =====================================================
+    
     // 4. ENREGISTREMENT DE L'INSCRIPTION
-    // =====================================================
+    
     
     if (empty($erreurs)) {
         
@@ -111,9 +110,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
     
-    // =====================================================
+    
     // 5. EN CAS D'ERREUR, RETOUR AU FORMULAIRE
-    // =====================================================
+   
     
     if (!empty($erreurs)) {
         $_SESSION['erreurs_confirm'] = $erreurs;

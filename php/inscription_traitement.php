@@ -7,7 +7,7 @@
 
 // Inclure la configuration
 require_once 'config.php';
-
+$conn = mysqli_connect("localhost", "root", "", "formation_db");
 // Tableau pour stocker les erreurs
 $erreurs = array();
 

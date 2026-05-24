@@ -3,9 +3,9 @@
    Styles spécifiques à la page d'inscription
    ===================================================== */
 
-/* =====================================================
+/* 
    PAGE LAYOUT - DEUX COLONNES
-   ===================================================== */
+    */
 .page {
     display: grid;
     grid-template-columns: 380px 1fr;
@@ -13,9 +13,9 @@
     padding-top: 60px;
 }
 
-/* =====================================================
+/* 
    PARTIE GAUCHE - BRANDING
-   ===================================================== */
+   */
 .side {
     background: #0d0e1a;
     border-right: 1px solid rgba(255, 255, 255, 0.09);

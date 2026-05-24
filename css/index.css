@@ -83,7 +83,6 @@
     padding: 36px 30px;
     width: 300px;
     backdrop-filter: blur(12px);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
 
 .login-title {
@@ -307,7 +306,9 @@
   gap: 30px;
 }
 
-.opinions-card:hover { border-color: #f97316; }
+.opinions-card:hover { border-color: #f97316;
+    transform: translateY(-4px);
+ }
 
 .opinions-text {
   font-size: 13px;
