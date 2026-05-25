@@ -9,20 +9,20 @@
 
 .page {
     display: flex;
-    justify-content: center;
+    justify-content: center;  /* ← هذا يكفي وحده */
     align-items: flex-start;
     min-height: 100vh;
-    padding-top: 60px;
+    padding-top: 80px;
 }
 
 .form-side {
-    padding: 50px 60px;
+    padding: 50px 40px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    width: 600px;       
-    max-width: 95%;      
-    margin: 0 auto;    
+    width: 600px;
+    max-width: 95%;
+    /* ← حذف margin: 0 auto */
 }
 
 .form-box {

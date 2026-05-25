@@ -33,10 +33,8 @@ session_start(); // Nécessaire pour utiliser $_SESSION pour les erreurs et les 
     </div>
   </nav>
 </header>
-<div class="page" style="display:flex; justify-content:center; align-items:flex-start; padding-top:600px;">
-    <div class="form-side" style="width:600px; max-width:30%; margin:0 auto; "></div>
-      <!-- PARTIE DROITE - FORMULAIRE D'INSCRIPTION -->
-    
+<div class="page" style="display:flex; justify-content:center; align-items:flex-start; padding-top:80px;">
+    <div class="form-side">
         <div class="form-box">
             <div class="form-head">
                 <h1>Créer un <span class="hl">compte</span></h1>
