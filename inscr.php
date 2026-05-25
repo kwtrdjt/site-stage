@@ -1,6 +1,6 @@
 <?php
 /**
- * Fichier: inscr.php
+ 
  * Rôle: Page d'inscription utilisateur
  * 
  * Cette page affiche le formulaire d'inscription
