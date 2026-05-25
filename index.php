@@ -10,6 +10,7 @@ require_once 'php/config.php';
     <title>NeXa</title>
     <link rel="stylesheet" href="css/style_commun.css">
     <link rel="stylesheet" href="css/index.css">
+    
 </head>
 <body>
 
@@ -268,7 +269,10 @@ require_once 'php/config.php';
     <div class="container">
       <div class="footer-corirented">
         <div class="footer-nexa">
-          <h2 class="logo"><span class="color">N</span>e<span class="grad">X</span>a</h2>
+          <h2 class="logo"><a href="#home"><span class="color">N</span>e<span class="color">X</span>a</h2></a>
+           <p class="footer-desc">NeXa est votre plateforme de formation professionnelle.<br>
+             Online et présentiel. IA, Dev, Cloud, Design — boostez votre carrière.</p>
+           <p class="footer-desc">2026 NeXa. Tous droits réservés DZ</p>
           <p class="footer-desc">Plateforme de formation professionnelle certifiante.<br>
              Online et présentiel. Boostez votre carrière tech.</p>
         </div>

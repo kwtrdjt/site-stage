@@ -1,10 +1,11 @@
 <?php
 
-// Charger la configuration
+// Démarrer la session et charger la configuration une seule fois et  pour la connexion à la base de données
 require_once 'php/config.php';
 
 // Récupérer toutes les formations avec leurs informations de stock
-$formations = getAllFormationsAvecStock($conn);
+$formations = getAllFormationsAvecStock($conn); 
+// Fonction définie dans config.php pour récupérer les formations avec le nombre de places restantes et le statut (disponible, dernières places, complet)
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -23,7 +24,7 @@ $formations = getAllFormationsAvecStock($conn);
         <a href="index.php"><h2 class="logo"><span class="color">N</span>e<span class="color">X</span>a</h2></a>
     </div>
     
-    <!-- Affichage user connecté -->
+ <!-- Si l'utilisateur est connecté, afficher son prénom et un lien de déconnexion -->
     <div class="user-info" style="display: flex; align-items: center; gap: 15px;">
         <?php if(isset($_SESSION['utilisateur_id'])): ?>
             <span> Bonjour <?php echo htmlspecialchars($_SESSION['utilisateur_prenom']); ?></span>
@@ -38,7 +39,6 @@ $formations = getAllFormationsAvecStock($conn);
     
     <div class="nav-step">
         <span class="step active">1-Choisir</span>
-        <span class="step-arrow">à</span>
         <span class="step">2-Confirmer</span>
     </div>
 </nav>
@@ -46,7 +46,7 @@ $formations = getAllFormationsAvecStock($conn);
 <div class="header">
     <div class="header-inner">
         <span class="tric">Étape 1 / 2</span>
-        <h1 class="title">Choisissez votre <span class="color">Formation</span></h1>
+        <h1 class="title">Choisissez votre <span class="color">Formation</span></h1> 
         <p class="text">Sélectionnez la formation qui correspond à vos objectifs. Cliquez sur une carte pour la choisir.</p>
     </div>
 </div>
@@ -57,6 +57,8 @@ $formations = getAllFormationsAvecStock($conn);
     <div class="formations-grid">
         
         <?php foreach($formations as $formation): ?>
+            
+            <!-- Parcourir toutes les formations et créer une carte pour chacune -->
         <?php
             // Déterminer la classe CSS en fonction du statut
             $btn_class = $formation['statut_texte'] == "COMPLET" ? "btn-disabled" : "";
@@ -85,7 +87,7 @@ $formations = getAllFormationsAvecStock($conn);
                 <div class="formation-category"><?php echo htmlspecialchars($formation['categorie']); ?></div>
                 <h3 class="formation-title"><?php echo htmlspecialchars($formation['nom']); ?></h3>
                 <p class="formation-desc"><?php echo htmlspecialchars($formation['description']); ?></p>
-                <div class="cert-tric"><?php echo htmlspecialchars($formation['certificat']); ?></div>
+                
                 
                 <!-- Métadonnées -->
                 <div class="formation-meta">
@@ -94,6 +96,9 @@ $formations = getAllFormationsAvecStock($conn);
                 </div>
                 
                 <!-- INDICATEUR DE STOCK (Gestion des places) -->
+                 <!-- Au lieu de vérifier places_restantes partout dans le code,
+                  on calcule une seule fois le statut et on le stocke dans statut_texte
+                 comme ça on l'utilise partout sans répéter le même if-->
                 <div class="stock-badge <?php echo $stock_badge_class; ?>">
                     <?php 
                         if ($formation['statut_texte'] == "COMPLET") {
@@ -106,22 +111,19 @@ $formations = getAllFormationsAvecStock($conn);
                     ?>
                 </div>
                 
-                <!-- Barre de progression des places -->
-                <div class="places-progress" style="margin-top: 10px;">
-                    <div class="progress-bar" style="height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px;">
-                        <div class="progress-fill" style="width: <?php echo $formation['pourcentage_dispo']; ?>%; height: 100%; background: <?php echo ($formation['statut_texte'] == 'COMPLET') ? '#ef4444' : (($formation['statut_texte'] == 'DERNIÈRES PLACES') ? '#f97316' : '#22c55e'); ?>; border-radius: 2px;"></div>
-                    </div>
-                </div>
                 
                 <!-- Prix et bouton -->
                 <div class="formation-footer">
-                    <div class="formation-price"><?php echo number_format($formation['prix'], 0, ',', ' '); ?> <span>DZD</span></div>
+                    <div class="formation-price"><?php echo number_format($formation['prix']); ?> <span>DZD</span></div>
                     
-                    <?php if($formation['statut_texte'] == "COMPLET"): ?>
-                        <button class="link active btn-disabled" disabled style="cursor: not-allowed;">Complet</button>
-                    <?php else: ?>
-                        <a href="<?php echo $btn_link; ?>" class="link active">Choisir</a>
-                    <?php endif; ?>
+                   <?php 
+                      if($formation['statut_texte'] == "COMPLET") {
+                       echo '<button class="link active btn-disabled" disabled style="cursor: not-allowed;">Complet</button>';
+                       // Le bouton est désactivé et indique "Complet" au lieu de "Choisir"
+                          } else {
+                     echo '<a href="' . $btn_link . '" class="link active">Choisir</a>';
+                      }
+                   ?>
                 </div>
             </div>
         </div>
@@ -132,3 +134,4 @@ $formations = getAllFormationsAvecStock($conn);
 </main>
 </body>
 </html>
+

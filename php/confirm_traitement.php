@@ -1,18 +1,19 @@
 <?php
 /**
- * Fichier: php/confirm_traitement.php
- * Rôle: Traite la confirmation d'inscription à une formation
+ 
+ * ce fichier sert à  Traite la confirmation d'inscription à une formation
  *       Gère la vérification des places et l'enregistrement
  */
 
-// Inclure la configuration
-require_once 'config.php';
-$conn = mysqli_connect("localhost", "root", "", "formation_db"); 
+  // Démarrer la session et charger la configuration une seule fois
+require_once 'config.php'; 
+$conn = mysqli_connect("localhost", "root", "", "nexa_db"); 
+// Connexion à la base de données 
 
 // VÉRIFIER SI L'UTILISATEUR EST CONNECTÉ
 
 if (!estConnecte()) {
-    $_SESSION['erreur_confirm'] = "Veuillez vous connecter avant de confirmer votre inscription";
+    $_SESSION['erreur_confirm'] ;
     header("Location: ../index.php");
     exit();
 }
@@ -23,24 +24,24 @@ $erreurs = array();
 
 // VÉRIFIER SI LE FORMULAIRE A ÉTÉ SOUMIS
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if ($_SERVER["REQUEST_METHOD"] == "POST") { 
+   // $_SERVER: Donne des infos sur le serveur et la requête
     
     
-    // 1. RÉCUPÉRATION DES DONNÉES
-    
+    //  RÉCUPÉRATION DES DONNÉES
     
     // ID de la formation (champ caché dans le formulaire)
-    $formation_id = intval($_POST['formation_id'] ?? 0);
+    $formation_id = $_POST['formation_id'];
     
     // Données personnelles
-    $prenom = trim($_POST['prenom'] ?? '');
-    $nom = trim($_POST['nom'] ?? '');
-    $email = trim($_POST['email'] ?? '');
-    $telephone = trim($_POST['tel'] ?? '');
-    $wilaya = $_POST['wilaya'] ?? '';
-    $niveau = $_POST['niveau'] ?? '';
-    $message = trim($_POST['message'] ?? '');
-    
+    $prenom = trim($_POST['prenom']); // trim() pour enlever les espaces inutiles
+    $nom = trim($_POST['nom'] );
+    $email = trim($_POST['email']);
+    $telephone = trim($_POST['tel']);
+    $wilaya = $_POST['wilaya'];
+    $niveau = $_POST['niveau'];
+    $message = trim($_POST['message']);
+
     // 2. VALIDATION DES DONNÉES
     
     
@@ -67,9 +68,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
     
     // Vérifier s'il reste des places pour cette formation
-    if (!verifierPlacesDisponibles($conn, $formation_id)) {
-        $erreurs['general'] = "Désolé, il n'y a plus de places disponibles pour cette formation";
-    }
+    
     
     // Récupérer les infos de la formation
     $formation = getFormationById($conn, $formation_id);
@@ -82,8 +81,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $erreurs['general'] = "Vous êtes déjà inscrit à cette formation";
     }
     
-    
-    // 4. ENREGISTREMENT DE L'INSCRIPTION
+
+    // ENREGISTREMENT DE L'INSCRIPTION
     
     
     if (empty($erreurs)) {

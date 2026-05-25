@@ -10,12 +10,13 @@ if ($formation_id == 0) {
     exit();
 }
 
-// Récupérer la formation
+// Récupérer la formation et stocke son ID car il est unique dans la base de donnee
 $sql = "SELECT * FROM formations WHERE id = $formation_id";
 $result = mysqli_query($conn, $sql);
+// Récupération des données sous forme de tableau associatif (clé => valeur) stocké dans $formation
 $formation = mysqli_fetch_assoc($result);
 
-if (!$formation) {
+if (!$formation) {  // Si la formation n'existe pas, rediriger vers la page de choix
     header("Location: choix.php");
     exit();
 }
