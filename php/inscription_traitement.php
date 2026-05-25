@@ -17,7 +17,7 @@ $erreurs = array();
 if ($_SERVER["REQUEST_METHOD"] == "POST") { //$_SERVER: Donne des infos sur le serveur et la requête
 // HTTP. "REQUEST_METHOD" indique la méthode utilisée (GET, POST, etc.). Ici, on vérifie que le formulaire a été soumis via POST.
 
-    // 1. RÉCUPÉRATION ET NETTOYAGE DES DONNÉES
+    // RÉCUPÉRATION ET NETTOYAGE DES DONNÉES
 
     $prenom = trim($_POST['prenom']); // trim() pour enlever les espaces inutiles 
     $nom = trim($_POST['nom']);
@@ -76,23 +76,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { //$_SERVER: Donne des infos sur le s
     
     if (empty($erreurs)) {
         
-        // Requête INSERT
+        $mot_de_passe_hash = password_hash($mot_de_passe, PASSWORD_DEFAULT);
+
         $sql = "INSERT INTO utilisateurs (prenom, nom, email, telephone, wilaya, niveau, mot_de_passe) 
-                VALUES ('$prenom', '$nom', '$email', '$telephone', 
-                        '$wilaya', '$niveau', '$mot_de_passe')";
-        
+        VALUES ('$prenom', '$nom', '$email', '$telephone', 
+                '$wilaya', '$niveau', '$mot_de_passe_hash')";
+                                             
         // Exécuter la requête
         if (mysqli_query($conn, $sql)) {
             
             $utilisateur_id = mysqli_insert_id($conn);
             // Stocker les informations de l'utilisateur dans la session
-            $_SESSION['utilisateur_id'] = $utilisateur_id;
-            $_SESSION['utilisateur_nom'] = $prenom . " " . $nom;
-            $_SESSION['utilisateur_email'] = $email;
-            $_SESSION['utilisateur_niveau'] = $niveau;
-            $_SESSION['utilisateur_wilaya'] = $wilaya;
-            $_SESSION['utilisateur_telephone'] = $telephone;
-            $_SESSION['utilisateur_mot_de_passe'] = $mot_de_passe;
+          $_SESSION['utilisateur_id'] = $utilisateur_id;
+          $_SESSION['utilisateur_nom'] = $prenom . " " . $nom;
+          $_SESSION['utilisateur_email'] = $email;
+          $_SESSION['utilisateur_prenom'] = $prenom;        // ← MANQUAIT!
+          $_SESSION['utilisateur_nom_famille'] = $nom;       // ← MANQUAIT!
+          $_SESSION['utilisateur_niveau'] = $niveau; 
             
             header("Location: ../index.php?inscription=success");
             exit();

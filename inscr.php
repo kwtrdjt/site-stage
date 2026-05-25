@@ -1,14 +1,11 @@
 <?php
 /**
- 
- * Rôle: Page d'inscription utilisateur
- * 
  * Cette page affiche le formulaire d'inscription
  * Les données sont envoyées à php/inscription_traitement.php
  */
 
 // Démarrer la session pour afficher les messages d'erreur
-session_start();
+session_start(); // Nécessaire pour utiliser $_SESSION pour les erreurs et les données pré-remplies
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -16,53 +13,30 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NeXa — Inscription</title>
-    
-    <!-- Liaison vers les fichiers CSS -->
+
     <link rel="stylesheet" href="css/style_commun.css">
     <link rel="stylesheet" href="css/inscr.css">
 </head>
 <body>
 
+<header>
+  <!--navbar -->
 
-<!-- BARRE DE NAVIGATION -->
-
-<nav class="nav">
+  <nav class="nav">
     <div class="name">
         <a href="index.php"><h2 class="logo"><span class="color">N</span>e<span class="color">X</span>a</h2></a>
     </div>
     <div class="steps">
         <span class="step">Home</span>
-        <span class="arrow">›</span>
+        <span class="arrow"></span>
         <span class="step on">Inscription</span>
     </div>
-</nav>
-
-
-<!-- CONTENU PRINCIPAL -->
-
-<div class="page">
+  </nav>
+</header>
+<div class="page" style="display:flex; justify-content:center; align-items:flex-start; padding-top:600px;">
+    <div class="form-side" style="width:600px; max-width:30%; margin:0 auto; "></div>
+      <!-- PARTIE DROITE - FORMULAIRE D'INSCRIPTION -->
     
-    <!-- PARTIE GAUCHE - BRANDING -->
-    <div class="side">
-        <div class="side-inner">
-            <h1 class="side-title">Rejoignez <span class="color">NeXa</span></h1>
-            <p class="side-desc">Créez votre compte et accédez à nos formations certifiantes.</p>
-            <ul class="perks">
-                <li><span class="perk-ico">✓</span> Accès à toutes les formations</li>
-                <li><span class="perk-ico">✓</span> Certificats internationaux</li>
-                <li><span class="perk-ico">✓</span> Support 24h/24</li>
-                <li><span class="perk-ico">✓</span> Communauté d'apprenants</li>
-            </ul>
-            <div class="side-stats">
-                <div class="sstat"><span class="sn">2 400+</span><span class="sl">Étudiants</span></div>
-                <div class="sstat"><span class="sn">48</span><span class="sl">Formations</span></div>
-                <div class="sstat"><span class="sn">98%</span><span class="sl">Satisfaction</span></div>
-            </div>
-        </div>
-    </div>
-    
-    <!-- PARTIE DROITE - FORMULAIRE D'INSCRIPTION -->
-    <div class="form-side">
         <div class="form-box">
             <div class="form-head">
                 <h1>Créer un <span class="hl">compte</span></h1>
@@ -73,7 +47,7 @@ session_start();
             <?php if(isset($_SESSION['erreurs_inscription']) && !empty($_SESSION['erreurs_inscription'])): ?>
                 <div class="error-box">
                     <?php foreach($_SESSION['erreurs_inscription'] as $erreur): ?>
-                        <p>⚠️ <?php echo htmlspecialchars($erreur); ?></p>
+                        <p> <?php echo htmlspecialchars($erreur); ?></p>
                     <?php endforeach; ?>
                 </div>
                 <?php unset($_SESSION['erreurs_inscription']); ?>

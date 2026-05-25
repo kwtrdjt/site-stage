@@ -52,9 +52,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // Comment est-ce que la page a ét�
             //Récupère les infos de l'utilisateur trouvé , Comme ouvrir le dossier de l'utilisateur
             $utilisateur = mysqli_fetch_assoc($resultat);
             
+            
             // Vérifier le mot de passe avec password_verify() 
 
             if (password_verify($mot_de_passe, $utilisateur['mot_de_passe'])) {
+
          //Password_verify() : pour vérifier que le mot de passe saisi correspond au mot de passe haché stocké dans la base de données. C'est une fonction de sécurité pour éviter de stocker les mots de passe en clair.
              
                 // 4. CONNEXION RÉUSSIE - CRÉATION DE LA SESSION
