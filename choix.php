@@ -117,13 +117,13 @@ $formations = getAllFormationsAvecStock($conn);
                     <div class="formation-price"><?php echo number_format($formation['prix']); ?> <span>DZD</span></div>
                     
                    <?php 
-                      if($formation['statut_texte'] == "COMPLET") {
-                       echo '<button class="link active btn-disabled" disabled style="cursor: not-allowed;">Complet</button>';
-                       // Le bouton est désactivé et indique "Complet" au lieu de "Choisir"
-                          } else {
-                     echo '<a href="' . $btn_link . '" class="link active">Choisir</a>';
-                      }
-                   ?>
+                      if($formation['statut_texte'] == "COMPLET"): ?>
+                        <button class="btn-disabled" disabled>Complet</button>
+                        // Le bouton est désactivé et n'a pas de lien
+                    <?php else: ?>
+                        <a href="confirm.php?id=<?php echo $formation['id']; ?>" class="btn-choisir">Choisir</a>
+                    <?php endif; ?>
+                   
                 </div>
             </div>
         </div>
