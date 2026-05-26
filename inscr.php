@@ -126,7 +126,7 @@ session_start(); // Nécessaire pour utiliser $_SESSION pour les erreurs et les 
                     <label>Mot de passe *</label>
                     <input type="password" name="mot_de_passe" placeholder="Min 6 caractères" required>
                     <div class="pwd-rules">
-                        <span>✓ Au moins 6 caractères</span>
+                        <span> Au moins 6 caractères</span>
                     </div>
                 </div>
                 

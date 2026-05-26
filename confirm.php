@@ -1,4 +1,5 @@
 <?php 
+/* Page de confirmation d'inscription */
 // Démarrer la session et charger la configuration une seule fois et  pour la connexion à la base de données
 require_once 'php/config.php';
 
@@ -11,6 +12,8 @@ if ($formation_id == 0) {
 }
 
 // Récupérer la formation et stocke son ID car il est unique dans la base de donnee
+// Récupérer la formation
+//Cette requête récupère toute la ligne de la formation depuis la BDD et la met dans $formation (un tableau).
 $sql = "SELECT * FROM formations WHERE id = $formation_id";
 $result = mysqli_query($conn, $sql);
 // Récupération des données sous forme de tableau associatif (clé => valeur) stocké dans $formation
@@ -64,9 +67,10 @@ if (isset($_SESSION['utilisateur_id'])) {
     <div class="name">
         <a href="index.php"><h2 class="logo"><span class="color">N</span>e<span class="color">X</span>a</h2></a>
     </div>
-    
+    <!-- Si l'utilisateur est connecté , htmlspecialchars() c'est juste de la sécurité -->
     <div class="user-info">
         <?php if(isset($_SESSION['utilisateur_id'])): ?>
+            <!--C'est pour ça qu'on utilise isset plutôt que juste != null, parce que si la variable n'existe pas du tout -->
             <span> Bonjour <?php echo htmlspecialchars($_SESSION['utilisateur_prenom'] ?? $_SESSION['utilisateur_nom']); ?></span>
             <a href="php/logout.php">Déconnexion</a>
         <?php endif; ?>
@@ -74,7 +78,6 @@ if (isset($_SESSION['utilisateur_id'])) {
     
     <div class="nav-step">
         <span class="step done">1-Choisir</span>
-        <span class="step-arrow">→</span>
         <span class="step active">2-Confirmer</span>
     </div>
 </nav>
@@ -82,17 +85,18 @@ if (isset($_SESSION['utilisateur_id'])) {
 <?php if(isset($_GET['success']) && isset($_SESSION['confirmation'])): ?>
 <div class="success-box">
     <h3 style="color: #4ade80;"> Inscription confirmée !</h3>
+    <!--Affiche le nom de la formation stocké dans la session-->
     <p>Vous êtes inscrit à la formation <strong><?php echo $_SESSION['confirmation']['formation_nom']; ?></strong></p>
     <p>Prix: <?php echo number_format($_SESSION['confirmation']['prix'], 0, ',', ' '); ?> DZD</p>
     <a href="index.php" class="btn-home" style="display: inline-block; margin-top: 20px;">Retour à l'accueil</a>
 </div>
-<?php 
+<?php /*Supprime les données de confirmation de la session une fois affichées*/
     unset($_SESSION['confirmation']);
 else: 
 ?>
 
 <main class="main">
-    <div class="confirm-wrapper">
+    <div class="confirm-wrapper"><!-- grille 2 colonnes : gauche=résumé, droite=formulaire -->
         <!-- Colonne gauche - Récapitulatif -->
         <div class="summary-card">
             <div class="summary-header">
@@ -103,12 +107,14 @@ else:
             <div class="summary-formation">
                 <div class="summary-img">
                     <img src="<?php echo $formation['image_url']; ?>" alt="<?php echo htmlspecialchars($formation['nom']); ?>">
+                  <!-- src = lien image récupéré depuis la BDD -->
                 </div>
-                <div class="summary-info">
+                <div class="summary-info"> <!-- infos texte sous l'image -->
                     <div class="summary-cat"><?php echo htmlspecialchars($formation['categorie']); ?></div>
                     <div class="summary-name"><?php echo htmlspecialchars($formation['nom']); ?></div>
                     <div class="summary-meta-row">
                         <span class="summary-mode"> <?php echo $formation['modalite']; ?></span>
+                             <!-- modalite = "Présentiel" ou "Distanciel" -->
                         <span class="summary-mode"> <?php echo $formation['duree']; ?></span>
                     </div>
                 </div>
@@ -117,7 +123,7 @@ else:
             <div class="summary-details">
                 <div class="detail-row">
                     <span class="detail-label">Certificat</span>
-                    <span class="detail-val"><?php echo isset($formation['certificat']) ? $formation['certificat'] : 'Certificat international'; ?></span>
+                    <span class="detail-val"><?php echo isset($formation['certificat']) ? $formation['certificat']/* si existe en BDD → affiche la valeur*/ : 'Certificat international';/*si n'existe pas → valeur par défaut Certificat international*/ ?></span>
                 </div>
                 <div class="detail-row">
                     <span class="detail-label">Prix</span>
@@ -128,8 +134,8 @@ else:
                     <span class="detail-val <?php echo $places_classe; ?>"><?php echo $places_texte; ?></span>
                 </div>
             </div>
-
-            <a href="choix.php" class="btn-change">⟳ Changer de formation</a>
+            <!-- lien retour vers choix.php si l'utilisateur veut changer -->
+            <a href="choix.php" class="btn-change"> Changer de formation</a>
         </div>
 
         <!-- Colonne droite - Formulaire -->
@@ -140,12 +146,14 @@ else:
                 <p class="form-sub">Remplissez vos informations. Notre équipe vous contactera dans les 24h.</p>
             </div>
             
+               <!-- si la session contient des erreurs ET qu'elle n'est pas vide -->
             <?php if(isset($_SESSION['erreurs_confirm']) && !empty($_SESSION['erreurs_confirm'])): ?>
             <div class="error-box">
                 <?php foreach($_SESSION['erreurs_confirm'] as $erreur): ?>
                     <p> <?php echo htmlspecialchars($erreur); ?></p>
                 <?php endforeach; ?>
             </div>
+            <!-- unset = supprime les erreurs de la session après affichage -->
             <?php unset($_SESSION['erreurs_confirm']); endif; ?>
             
             <?php if($places_restantes == 0): ?>
@@ -196,6 +204,7 @@ else:
                             <option value="Annaba">Annaba</option>
                             <option value="Tlemcen">Tlemcen</option>
                             <option value="Sétif">Sétif</option>
+                          <!-- value = ce qui est envoyé au PHP, texte = ce que voit l'utilisateur -->
                         </select>
                     </div>
                     
@@ -203,9 +212,9 @@ else:
                         <label class="form-label">Niveau actuel</label>
                         <select class="form-select" name="niveau">
                             <option value="">Sélectionner...</option>
-                            <option value="Débutant">Débutant — aucune expérience</option>
-                            <option value="Intermédiaire">Intermédiaire — quelques bases</option>
-                            <option value="Avancé">Avancé — déjà en activité</option>
+                            <option value="Débutant">Débutant - aucune expérience</option>
+                            <option value="Intermédiaire">Intermédiaire - quelques bases</option>
+                            <option value="Avancé">Avancé - déjà en activité</option>
                         </select>
                     </div>
                 </div>
